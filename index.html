@@ -113,33 +113,53 @@
           </div>
         </div>
 
-        <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm mb-4 flex flex-wrap items-center justify-between gap-3">
-          <div class="flex flex-wrap items-center gap-2.5 flex-1">
-            <input type="text" id="filter-order-search" oninput="currentOrderPage=1; renderOrdersTable()" placeholder="Cari No SJ, Ref, Customer, Nopol, Driver..." class="px-3 py-2 rounded-lg border border-slate-300 text-xs sm:text-sm w-full sm:w-64" />
-            <select id="filter-order-project" onchange="currentOrderPage=1; renderOrdersTable()" class="px-3 py-2 rounded-lg border border-slate-300 text-xs sm:text-sm bg-white">
-              <option value="">Semua Project</option>
-            </select>
-            <select id="filter-order-status" onchange="currentOrderPage=1; renderOrdersTable()" class="px-3 py-2 rounded-lg border border-slate-300 text-xs sm:text-sm bg-white">
-              <option value="">Semua Status GR</option>
-              <option value="BELUM KEMBALI">BELUM KEMBALI</option>
-              <option value="SJ ADA">SJ ADA</option>
-              <option value="SUMMARY ADA">SUMMARY ADA</option>
-              <option value="OPEN GR">OPEN GR</option>
-              <option value="OK GR">OK GR</option>
-              <option value="CANCEL">CANCEL</option>
-            </select>
-            <button type="button" onclick="resetFilterAndRefresh()" class="px-3.5 py-2 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition">
-              ↻ Reset Filter & Refresh
-            </button>
+        <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm mb-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <input type="text" id="filter-order-search" oninput="currentOrderPage=1; renderOrdersTable()" placeholder="Cari No SJ, Ref, Customer, Nopol, Driver..." class="px-3 py-2 rounded-lg border border-slate-300 text-xs sm:text-sm w-full sm:w-60" />
+              <select id="filter-order-project" onchange="currentOrderPage=1; renderOrdersTable()" class="px-3 py-2 rounded-lg border border-slate-300 text-xs sm:text-sm bg-white">
+                <option value="">Semua Project</option>
+              </select>
+              <select id="filter-order-status" onchange="currentOrderPage=1; renderOrdersTable()" class="px-3 py-2 rounded-lg border border-slate-300 text-xs sm:text-sm bg-white">
+                <option value="">Semua Status GR</option>
+                <option value="BELUM KEMBALI">BELUM KEMBALI</option>
+                <option value="SJ ADA">SJ ADA</option>
+                <option value="SUMMARY ADA">SUMMARY ADA</option>
+                <option value="OPEN GR">OPEN GR</option>
+                <option value="OK GR">OK GR</option>
+                <option value="CANCEL">CANCEL</option>
+              </select>
+              <select id="filter-order-sj-admin" onchange="currentOrderPage=1; renderOrdersTable()" class="px-3 py-2 rounded-lg border border-slate-300 text-xs sm:text-sm bg-white">
+                <option value="">Semua Fisik SJ Admin</option>
+                <option value="SUDAH">SJ Sudah Kembali ke Admin</option>
+                <option value="BELUM">SJ Belum Kembali ke Admin</option>
+              </select>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" onclick="exportOrdersToExcel()" class="px-3 py-2 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold shadow-sm transition">
+                📥 Export Excel (.xlsx)
+              </button>
+              <button onclick="openBulkPodModal()" class="px-3 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-sm">
+                Bulk Update POD (<span id="selected-order-count">0</span>)
+              </button>
+              <button onclick="openCreateOrderModal()" class="px-3.5 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold shadow-sm">+ Input Order / Scan PDF</button>
+            </div>
           </div>
-          <div class="flex flex-wrap items-center gap-2">
-            <button type="button" onclick="exportOrdersToExcel()" class="px-3.5 py-2 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition">
-              📥 Export Excel (.xlsx)
-            </button>
-            <button onclick="openBulkPodModal()" class="px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold shadow-sm">
-              Bulk Update POD (<span id="selected-order-count">0</span>)
-            </button>
-            <button onclick="openCreateOrderModal()" class="px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold shadow-sm">+ Input Order / Scan PDF</button>
+
+          <!-- BARIS KEDUA: FILTER RANGE TANGGAL MUAT -->
+          <div class="pt-2.5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="font-semibold text-slate-600">Range Tgl Muat:</span>
+              <input type="date" id="filter-order-date-start" onchange="currentOrderPage=1; renderOrdersTable()" class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-slate-800" title="Dari Tanggal Muat" />
+              <span class="text-slate-400">s/d</span>
+              <input type="date" id="filter-order-date-end" onchange="currentOrderPage=1; renderOrdersTable()" class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-slate-800" title="Sampai Tanggal Muat" />
+              <button type="button" onclick="resetOrderFiltersOnly()" class="px-3 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-white font-semibold shadow-sm transition">
+                ↻ Reset Filter POD
+              </button>
+            </div>
+            <div class="text-slate-500">
+              Terfilter: <b id="orders-filtered-badge" class="text-slate-800">0 trip</b>
+            </div>
           </div>
         </div>
 
@@ -153,7 +173,7 @@
                   <th class="py-3 px-3">Project & Rute</th>
                   <th class="py-3 px-3">No. Surat Jalan</th>
                   <th class="py-3 px-3">Armada / Driver</th>
-                  <th class="py-3 px-3">Status GR</th>
+                  <th class="py-3 px-3">Status GR & SJ Admin</th>
                   <th class="py-3 px-3 text-right">Aksi</th>
                 </tr>
               </thead>
@@ -202,42 +222,75 @@
         </div>
 
         <div id="billing-sub-items">
-          <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm mb-4 flex flex-wrap items-center justify-between gap-3">
-            <div class="flex flex-wrap items-center gap-2.5">
-              <input type="text" id="filter-bill-search" oninput="renderBillingItemsTable()" placeholder="Cari SJ, Customer, No Invoice, Faktur Pajak..." class="px-3 py-2 rounded-lg border border-slate-300 text-xs sm:text-sm w-64" />
-              <select id="filter-bill-project" onchange="renderBillingItemsTable()" class="px-3 py-2 rounded-lg border border-slate-300 text-xs sm:text-sm bg-white">
-                <option value="">Semua Project</option>
-              </select>
-              <select id="filter-bill-status" onchange="renderBillingItemsTable()" class="px-3 py-2 rounded-lg border border-slate-300 text-xs sm:text-sm bg-white">
-                <option value="">Semua Status Tagih</option>
-                <option value="BELUM DITAGIH">BELUM DITAGIH</option>
-                <option value="DRAFT REKAP">DRAFT REKAP</option>
-                <option value="SUDAH DITAGIH">SUDAH DITAGIH</option>
-                <option value="LUNAS">LUNAS</option>
-              </select>
-              <button type="button" onclick="resetFilterAndRefresh()" class="px-3.5 py-2 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition">
-                ↻ Reset Filter & Refresh
-              </button>
+          <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm mb-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="flex flex-wrap items-center gap-2">
+                <input type="text" id="filter-bill-search" oninput="currentBillPage=1; renderBillingItemsTable()" placeholder="Cari SJ, Customer, No Invoice, Faktur Pajak..." class="px-3 py-2 rounded-lg border border-slate-300 text-xs sm:text-sm w-60" />
+                <select id="filter-bill-project" onchange="currentBillPage=1; renderBillingItemsTable()" class="px-3 py-2 rounded-lg border border-slate-300 text-xs sm:text-sm bg-white">
+                  <option value="">Semua Project</option>
+                </select>
+                <select id="filter-bill-status" onchange="currentBillPage=1; renderBillingItemsTable()" class="px-3 py-2 rounded-lg border border-slate-300 text-xs sm:text-sm bg-white">
+                  <option value="">Semua Status Tagih</option>
+                  <option value="BELUM DITAGIH">BELUM DITAGIH</option>
+                  <option value="DRAFT REKAP">DRAFT REKAP</option>
+                  <option value="SUDAH DITAGIH">SUDAH DITAGIH</option>
+                  <option value="LUNAS">LUNAS</option>
+                </select>
+                <select id="filter-bill-sort" onchange="currentBillPage=1; renderBillingItemsTable()" class="px-3 py-2 rounded-lg border border-indigo-300 bg-indigo-50/50 text-indigo-900 font-semibold text-xs sm:text-sm">
+                  <option value="default">Urutan: Terbaru (Default)</option>
+                  <option value="date_asc">Tgl Muat: Paling Awal → Akhir</option>
+                  <option value="date_desc">Tgl Muat: Terbaru → Paling Awal</option>
+                  <option value="sj_asc">No. Tripnote / SJ: Kecil → Besar</option>
+                  <option value="sj_desc">No. Tripnote / SJ: Besar → Kecil</option>
+                  <option value="spj_asc">No. Ref (SPJ): Kecil → Besar</option>
+                </select>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <button type="button" onclick="resetBillingFiltersOnly()" class="px-3 py-2 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-semibold shadow-sm transition">
+                  ↻ Reset Filter Tagihan
+                </button>
+                <button type="button" onclick="exportBillingItemsToExcel()" class="px-3 py-2 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold shadow-sm transition">
+                  📥 Export Excel (.xlsx)
+                </button>
+                <button onclick="openBillingBatchModal()" class="px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-sm">
+                  Proses / Edit Tagihan Terpilih (<span id="selected-bill-count">0</span>)
+                </button>
+              </div>
             </div>
-            <div class="flex flex-wrap items-center gap-2">
-              <button type="button" onclick="exportBillingItemsToExcel()" class="px-3.5 py-2 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition">
-                📥 Export Excel (.xlsx)
-              </button>
-              <button onclick="openBillingBatchModal()" class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold shadow-sm">
-                Proses / Edit Tagihan Terpilih (<span id="selected-bill-count">0</span>)
-              </button>
+
+            <!-- RANGE TANGGAL MUAT & KONTROL HALAMAN PENAGIHAN -->
+            <div class="pt-2.5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-semibold">Range Tgl Muat:</span>
+                <input type="date" id="filter-bill-date-start" onchange="currentBillPage=1; renderBillingItemsTable()" class="px-2.5 py-1 rounded-lg border border-slate-300 bg-white text-slate-800" title="Dari Tanggal Muat" />
+                <span class="text-slate-400">s/d</span>
+                <input type="date" id="filter-bill-date-end" onchange="currentBillPage=1; renderBillingItemsTable()" class="px-2.5 py-1 rounded-lg border border-slate-300 bg-white text-slate-800" title="Sampai Tanggal Muat" />
+                <span class="font-semibold ml-1">Tampilkan:</span>
+                <select id="filter-bill-limit" onchange="currentBillPage=1; renderBillingItemsTable()" class="px-2.5 py-1 rounded-lg border border-slate-300 bg-white font-semibold text-slate-800">
+                  <option value="100">100 Baris / Halaman</option>
+                  <option value="500">500 Baris / Halaman</option>
+                  <option value="ALL">Tampilkan Semua Data</option>
+                </select>
+                <span id="bill-total-nominal-badge" class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200 font-bold">Total: Rp 0</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span id="bills-count-info">Menampilkan 0 dari 0 data</span>
+                <button type="button" onclick="changeBillPage(-1)" id="btn-bill-prev" class="px-2.5 py-1 rounded border bg-white hover:bg-slate-100 disabled:opacity-40">Sebelumnya</button>
+                <span id="bills-page-info" class="font-semibold px-1">Hal 1 / 1</span>
+                <button type="button" onclick="changeBillPage(1)" id="btn-bill-next" class="px-2.5 py-1 rounded border bg-white hover:bg-slate-100 disabled:opacity-40">Berikutnya</button>
+              </div>
             </div>
           </div>
 
           <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
-            <div class="overflow-x-auto">
+            <div class="overflow-x-auto max-h-[72vh]">
               <table class="w-full text-left border-collapse text-xs sm:text-sm">
-                <thead class="bg-slate-50 border-b border-slate-200 text-[11px] uppercase text-slate-600">
+                <thead class="bg-slate-50 border-b border-slate-200 text-[11px] uppercase text-slate-600 sticky top-0 z-10 shadow-sm">
                   <tr>
-                    <th class="py-3 px-3 w-8"><input type="checkbox" id="check-all-bills" onchange="toggleSelectAllBills(this.checked)" /></th>
+                    <th class="py-3 px-3 w-8"><input type="checkbox" id="check-all-bills" onchange="toggleSelectAllBills(this.checked)" title="Pilih semua baris yang tampil" /></th>
                     <th class="py-3 px-3">Ref / Tgl Muat</th>
                     <th class="py-3 px-3">Project & Customer</th>
-                    <th class="py-3 px-3">No. Surat Jalan</th>
+                    <th class="py-3 px-3">No. Surat Jalan / Tripnote</th>
                     <th class="py-3 px-3 text-right">Tarif (Rp)</th>
                     <th class="py-3 px-3">Status Tagih</th>
                     <th class="py-3 px-3">No. Invoice</th>
@@ -611,7 +664,7 @@
     </div>
   </div>
 
-  <!-- ==================== MODAL: UPDATE POD (SINGLE & BULK) ==================== -->
+  <!-- ==================== MODAL: UPDATE POD & SJ KEMBALI KE ADMIN (SINGLE & BULK) ==================== -->
   <div id="modal-pod" class="fixed inset-0 bg-slate-900/50 hidden items-center justify-center p-4 z-50">
     <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl">
       <h3 class="text-lg font-bold text-slate-900 mb-1" id="pod-modal-title">Update Status POD / GR</h3>
@@ -622,6 +675,7 @@
         <div>
           <label class="block text-xs font-semibold text-slate-700 mb-1">Status GR *</label>
           <select id="pod-status" onchange="togglePodIssueField()" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white">
+            <option id="pod-status-nochange" value="NO_CHANGE" class="hidden">— Pertahankan Status GR Saat Ini —</option>
             <option value="BELUM KEMBALI">BELUM KEMBALI</option>
             <option value="SJ ADA">SJ ADA</option>
             <option value="SUMMARY ADA">SUMMARY ADA</option>
@@ -633,6 +687,20 @@
           <label class="block text-xs font-semibold text-slate-700 mb-1">Keterangan Kendala (OPEN GR)</label>
           <input type="text" id="pod-issue" placeholder="Contoh: Menunggu revisi qty dari customer" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" />
         </div>
+
+        <!-- INPUT KHUSUS: SJ KEMBALI KE ADMIN -->
+        <div class="p-3 rounded-xl border border-teal-200 bg-teal-50/60 space-y-2.5">
+          <label class="flex items-center gap-2 cursor-pointer">
+            <input type="checkbox" id="pod-sj-kembali-check" onchange="togglePodSjKembaliDate()" class="w-4 h-4 rounded text-teal-600 focus:ring-teal-500" />
+            <span class="text-xs font-bold text-teal-900">📄 SJ Kembali ke Admin (Fisik Diterima Admin)</span>
+          </label>
+          <div id="pod-sj-kembali-date-wrap" class="hidden pl-6">
+            <label class="block text-[11px] font-semibold text-teal-800 mb-1">Tanggal SJ Kembali ke Admin</label>
+            <input type="date" id="pod-sj-kembali-date" class="w-full px-3 py-1.5 rounded-lg border border-teal-300 text-xs bg-white" />
+            <p class="text-[10px] text-teal-700 mt-1">Tercatat di kolom khusus <b>SJ_Kembali_Admin</b>: <code>SUDAH KEMBALI (DD/MM/YYYY)</code>.</p>
+          </div>
+        </div>
+
         <div class="flex justify-end gap-2 pt-2 border-t">
           <button type="button" onclick="closeModal('modal-pod')" class="px-4 py-2 rounded-lg border text-xs font-semibold text-slate-600">Batal</button>
           <button type="submit" id="btn-save-pod" class="px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold">Simpan Status</button>
@@ -849,6 +917,7 @@
     };
     let currentOrderPage = 1;
     const ORDERS_PER_PAGE = 50;
+    let currentBillPage = 1;
     let selectedOrderRows = new Set();
     let selectedBillKeys = new Set();
     let activeEditItems = [];
@@ -887,6 +956,45 @@
     function hideSuccessBanner() {
       const banner = document.getElementById("success-toast-banner");
       if (banner) banner.classList.add("hidden");
+    }
+
+    // --- HELPER KONVERSI & RANGE TANGGAL ---
+    function getItemIsoDate(item) {
+      if (item.tgl_iso && /^\d{4}-\d{2}-\d{2}$/.test(item.tgl_iso)) return item.tgl_iso;
+      const parts = String(item.tgl_muat || "").trim().split("/");
+      if (parts.length === 3) {
+        return `${parts[2]}-${parts[1].padStart(2, "0")}-${parts[0].padStart(2, "0")}`;
+      }
+      return "";
+    }
+
+    function isWithinDateRange(isoDate, startIso, endIso) {
+      if (!startIso && !endIso) return true;
+      if (!isoDate) return false;
+      if (startIso && isoDate < startIso) return false;
+      if (endIso && isoDate > endIso) return false;
+      return true;
+    }
+
+    function parseDmyTimestamp(dmyStr) {
+      if (!dmyStr) return 0;
+      const parts = String(dmyStr).trim().split("/");
+      if (parts.length !== 3) return 0;
+      const ts = new Date(`${parts[2]}-${parts[1]}-${parts[0]}T00:00:00`).getTime();
+      return isNaN(ts) ? 0 : ts;
+    }
+
+    function formatIsoToDmy(isoStr) {
+      if (!isoStr) return "";
+      const p = String(isoStr).trim().split("-");
+      if (p.length !== 3) return isoStr;
+      return `${p[2]}/${p[1]}/${p[0]}`;
+    }
+
+    function extractIsoFromSjKembali(textVal) {
+      const m = String(textVal || "").match(/(\d{2})\/(\d{2})\/(\d{4})/);
+      if (m) return `${m[3]}-${m[2]}-${m[1]}`;
+      return "";
     }
 
     // --- HELPER VALIDASI RUTE MASTER ---
@@ -940,6 +1048,7 @@
         "Jenis_Armada": o.jenis_armada || "",
         "Nama_Driver": o.nama_driver || "",
         "Status_GR": o.status_gr,
+        "SJ_Kembali_Admin": o.sj_kembali_admin || "BELUM KEMBALI",
         "Keterangan_Issue": o.keterangan_issue || "",
         "Uang_Jalan": Number(o.uang_jalan) || 0,
         "Tarif_Jual": Number(o.tarif_jual) || 0,
@@ -1015,6 +1124,48 @@
     }
 
     // --- RESET FILTER & REFRESH DATA ---
+    function resetOrderFiltersOnly() {
+      [
+        "filter-order-search",
+        "filter-order-project",
+        "filter-order-status",
+        "filter-order-sj-admin",
+        "filter-order-date-start",
+        "filter-order-date-end"
+      ].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = "";
+      });
+      currentOrderPage = 1;
+      selectedOrderRows.clear();
+      const checkAllOrders = document.getElementById("check-all-orders");
+      if (checkAllOrders) checkAllOrders.checked = false;
+      renderOrdersTable();
+    }
+
+    function resetBillingFiltersOnly() {
+      [
+        "filter-bill-search",
+        "filter-bill-project",
+        "filter-bill-status",
+        "filter-bill-date-start",
+        "filter-bill-date-end"
+      ].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = "";
+      });
+      const sortEl = document.getElementById("filter-bill-sort");
+      if (sortEl) sortEl.value = "default";
+      const limitEl = document.getElementById("filter-bill-limit");
+      if (limitEl) limitEl.value = "100";
+
+      currentBillPage = 1;
+      selectedBillKeys.clear();
+      const checkAllBills = document.getElementById("check-all-bills");
+      if (checkAllBills) checkAllBills.checked = false;
+      renderBillingItemsTable();
+    }
+
     async function resetFilterAndRefresh() {
       const topBtn = document.getElementById("btn-top-reset-refresh");
       if (topBtn) {
@@ -1026,9 +1177,14 @@
         "filter-order-search",
         "filter-order-project",
         "filter-order-status",
+        "filter-order-sj-admin",
+        "filter-order-date-start",
+        "filter-order-date-end",
         "filter-bill-search",
         "filter-bill-project",
         "filter-bill-status",
+        "filter-bill-date-start",
+        "filter-bill-date-end",
         "filter-inv-search",
         "filter-inv-status",
         "filter-route-search",
@@ -1038,7 +1194,13 @@
         if (el) el.value = "";
       });
 
+      const sortEl = document.getElementById("filter-bill-sort");
+      if (sortEl) sortEl.value = "default";
+      const limitEl = document.getElementById("filter-bill-limit");
+      if (limitEl) limitEl.value = "100";
+
       currentOrderPage = 1;
+      currentBillPage = 1;
       selectedOrderRows.clear();
       selectedBillKeys.clear();
 
@@ -1207,12 +1369,21 @@
       const q = document.getElementById("filter-order-search").value.toLowerCase().trim();
       const proj = document.getElementById("filter-order-project").value;
       const st = document.getElementById("filter-order-status").value;
+      const sjAdminFilter = document.getElementById("filter-order-sj-admin")?.value || "";
+      const dateStart = document.getElementById("filter-order-date-start")?.value || "";
+      const dateEnd = document.getElementById("filter-order-date-end")?.value || "";
 
       return appState.orders.filter(o => {
         if (proj && o.project !== proj) return false;
         if (st && o.status_gr !== st) return false;
+        if (sjAdminFilter === "SUDAH" && !o.sj_kembali_admin) return false;
+        if (sjAdminFilter === "BELUM" && o.sj_kembali_admin) return false;
+        if (dateStart || dateEnd) {
+          const itemIso = getItemIsoDate(o);
+          if (!isWithinDateRange(itemIso, dateStart, dateEnd)) return false;
+        }
         if (q) {
-          const hay = `${o.no_spj} ${o.no_surat_jalan} ${o.customer} ${o.nopol} ${o.nama_driver} ${o.project}`.toLowerCase();
+          const hay = `${o.no_spj} ${o.no_surat_jalan} ${o.customer} ${o.nopol} ${o.nama_driver} ${o.project} ${o.sj_kembali_admin || ""}`.toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
@@ -1229,6 +1400,8 @@
 
       document.getElementById("orders-count-info").textContent = `Menampilkan ${pageItems.length} dari ${filtered.length} data`;
       document.getElementById("orders-page-info").textContent = `Hal ${currentOrderPage} / ${totalPages}`;
+      const filteredBadge = document.getElementById("orders-filtered-badge");
+      if (filteredBadge) filteredBadge.textContent = `${filtered.length} trip`;
 
       const badgeMap = {
         "BELUM KEMBALI": "bg-amber-100 text-amber-800",
@@ -1263,13 +1436,17 @@
               <div class="font-medium">${o.nopol || "-"}</div>
               <div class="text-[11px] text-slate-500">${o.jenis_armada || "-"} ${o.nama_driver ? "• " + o.nama_driver : ""}</div>
             </td>
-            <td class="py-2.5 px-3">
-              <span class="px-2.5 py-1 rounded-full text-[11px] font-bold ${badge}">${o.status_gr}</span>
-              ${o.keterangan_issue ? `<div class="text-[11px] text-slate-500 mt-1">${o.keterangan_issue}</div>` : ""}
+            <td class="py-2.5 px-3 space-y-1">
+              <div><span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${badge}">${o.status_gr}</span></div>
+              ${o.sj_kembali_admin
+                ? `<div><span class="inline-block px-2 py-0.5 rounded bg-teal-50 text-teal-800 border border-teal-200 text-[10px] font-bold">📄 SJ Admin: ${o.sj_kembali_admin}</span></div>`
+                : `<div><span class="inline-block px-2 py-0.5 rounded bg-slate-100 text-slate-500 text-[10px]">SJ Belum Kembali</span></div>`
+              }
+              ${o.keterangan_issue ? `<div class="text-[11px] text-slate-500">${o.keterangan_issue}</div>` : ""}
             </td>
             <td class="py-2.5 px-3 text-right space-x-1 whitespace-nowrap">
               ${!lockedForAdmin ? `<button onclick="openEditOrderModal(${o.row_number})" class="px-2 py-1 rounded bg-amber-50 text-amber-700 border border-amber-200 hover:bg-amber-100 text-xs font-semibold">Edit</button>` : ""}
-              ${!lockedForAdmin ? `<button onclick="openPodModal(${o.row_number})" class="px-2 py-1 rounded bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 text-xs font-semibold">POD</button>` : ""}
+              ${!lockedForAdmin ? `<button onclick="openPodModal(${o.row_number})" class="px-2 py-1 rounded bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 text-xs font-semibold">POD / SJ</button>` : ""}
               ${!lockedForAdmin ? `<button onclick="openCancelModal(${o.row_number})" class="px-2 py-1 rounded bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 text-xs font-semibold">Cancel / Hapus</button>` : `<span class="text-[11px] text-slate-400 italic">Terkunci</span>`}
             </td>
           </tr>
@@ -1781,7 +1958,6 @@
         return;
       }
 
-      // PENGUNCI VALIDASI RUTE KETAT SEBELUM SUBMIT
       const invalidList = [];
       let firstInvalidInput = null;
 
@@ -1835,13 +2011,9 @@
       btn.textContent = "Simpan Semua Order";
 
       if (res.status === "success") {
-        // 1. Refresh data dari Google Sheet agar next_spj dan tabel monitoring terupdate
         await loadDashboardData();
-
-        // 2. Kosongkan seluruh kolom input, file PDF, armada default & siapkan 1 baris kosong baru
         resetCreateOrderFormFields();
 
-        // 3. Tampilkan notifikasi berhasil berwarna hijau di dalam modal & banner utama
         const inserted = res.inserted_count ?? ordersPayload.length;
         const skipped = (res.skipped_duplicates || []).length;
         const firstSpj = ordersPayload[0]?.no_spj || "";
@@ -1959,16 +2131,41 @@
       }
     });
 
-    // --- POD SINGLE & BULK ---
+    // --- POD SINGLE & BULK + SJ KEMBALI KE ADMIN ---
+    function togglePodSjKembaliDate() {
+      const checked = document.getElementById("pod-sj-kembali-check").checked;
+      const dateWrap = document.getElementById("pod-sj-kembali-date-wrap");
+      const dateInput = document.getElementById("pod-sj-kembali-date");
+      dateWrap.classList.toggle("hidden", !checked);
+      if (checked && !dateInput.value) {
+        dateInput.value = new Date().toISOString().split("T")[0];
+      }
+    }
+
     function openPodModal(rowNum) {
       const o = appState.orders.find(x => x.row_number === rowNum);
       if (!o) return;
       document.getElementById("pod-is-bulk").value = "0";
-      document.getElementById("pod-modal-title").textContent = "Update Status POD / GR";
+      document.getElementById("pod-modal-title").textContent = "Update Status POD & SJ Kembali";
       document.getElementById("pod-row-number").value = o.row_number;
       document.getElementById("pod-modal-info").textContent = `${o.no_spj} | SJ: ${o.no_surat_jalan} (${o.customer})`;
+
+      const noChangeOpt = document.getElementById("pod-status-nochange");
+      if (noChangeOpt) noChangeOpt.classList.add("hidden");
+
       document.getElementById("pod-status").value = o.status_gr === "CANCEL" ? "BELUM KEMBALI" : o.status_gr;
       document.getElementById("pod-issue").value = o.keterangan_issue || "";
+
+      const sjCheck = document.getElementById("pod-sj-kembali-check");
+      const sjDate = document.getElementById("pod-sj-kembali-date");
+      if (o.sj_kembali_admin) {
+        sjCheck.checked = true;
+        sjDate.value = extractIsoFromSjKembali(o.sj_kembali_admin) || new Date().toISOString().split("T")[0];
+      } else {
+        sjCheck.checked = false;
+        sjDate.value = new Date().toISOString().split("T")[0];
+      }
+      togglePodSjKembaliDate();
       togglePodIssueField();
       openModal("modal-pod");
     }
@@ -1979,10 +2176,17 @@
         return;
       }
       document.getElementById("pod-is-bulk").value = "1";
-      document.getElementById("pod-modal-title").textContent = "Bulk Update Status POD / GR";
+      document.getElementById("pod-modal-title").textContent = "Bulk Update Status POD & SJ Kembali";
       document.getElementById("pod-modal-info").textContent = `Memperbarui ${selectedOrderRows.size} baris terpilih sekaligus`;
-      document.getElementById("pod-status").value = "OK GR";
+
+      const noChangeOpt = document.getElementById("pod-status-nochange");
+      if (noChangeOpt) noChangeOpt.classList.remove("hidden");
+      document.getElementById("pod-status").value = "NO_CHANGE";
       document.getElementById("pod-issue").value = "";
+
+      document.getElementById("pod-sj-kembali-check").checked = false;
+      document.getElementById("pod-sj-kembali-date").value = new Date().toISOString().split("T")[0];
+      togglePodSjKembaliDate();
       togglePodIssueField();
       openModal("modal-pod");
     }
@@ -2000,18 +2204,26 @@
 
       const isBulk = document.getElementById("pod-is-bulk").value === "1";
       const newStatus = document.getElementById("pod-status").value;
+      const sjChecked = document.getElementById("pod-sj-kembali-check").checked;
+      const sjDateIso = document.getElementById("pod-sj-kembali-date").value;
+      const sjKembaliVal = sjChecked
+        ? `SUDAH KEMBALI (${formatIsoToDmy(sjDateIso || new Date().toISOString().split("T")[0])})`
+        : (isBulk ? "NO_CHANGE" : "");
+
       const countUpdated = isBulk ? selectedOrderRows.size : 1;
 
       const res = isBulk
         ? await postApi("BULK_UPDATE_POD", {
             row_numbers: Array.from(selectedOrderRows),
             status_gr: newStatus,
-            keterangan_issue: document.getElementById("pod-issue").value.trim()
+            keterangan_issue: document.getElementById("pod-issue").value.trim(),
+            sj_kembali_admin: sjKembaliVal
           })
         : await postApi("UPDATE_POD", {
             row_number: Number(document.getElementById("pod-row-number").value),
-            status_gr: newStatus,
-            keterangan_issue: document.getElementById("pod-issue").value.trim()
+            status_gr: newStatus === "NO_CHANGE" ? undefined : newStatus,
+            keterangan_issue: document.getElementById("pod-issue").value.trim(),
+            sj_kembali_admin: sjKembaliVal
           });
 
       btn.disabled = false;
@@ -2021,8 +2233,8 @@
         closeModal("modal-pod");
         await loadDashboardData();
         showSuccessBanner(
-          `Status POD Berhasil Diperbarui ke ${newStatus}!`,
-          `${countUpdated} item surat jalan telah diperbarui${newStatus === "OK GR" ? " dan otomatis masuk ke Rekap Penagihan." : "."}`
+          "Status POD & SJ Admin Berhasil Diperbarui!",
+          `${countUpdated} item surat jalan telah disimpan ke Google Sheet${newStatus === "OK GR" ? " dan otomatis masuk ke Rekap Penagihan." : "."}`
         );
       } else {
         alert(res.message);
@@ -2063,25 +2275,72 @@
       }
     });
 
-    // --- BILLING & INVOICE SUMMARY ---
+    // --- BILLING & INVOICE SUMMARY (DENGAN RANGE TANGGAL, SORTING & TAMPIL SEMUA) ---
     function getFilteredBillings() {
       const q = document.getElementById("filter-bill-search").value.toLowerCase().trim();
       const proj = document.getElementById("filter-bill-project").value;
       const st = document.getElementById("filter-bill-status").value;
+      const sortMode = document.getElementById("filter-bill-sort")?.value || "default";
+      const dateStart = document.getElementById("filter-bill-date-start")?.value || "";
+      const dateEnd = document.getElementById("filter-bill-date-end")?.value || "";
 
-      return appState.billings.filter(b => {
+      const filtered = appState.billings.filter(b => {
         if (proj && b.project !== proj) return false;
         if (st && b.status_tagih !== st) return false;
+        if (dateStart || dateEnd) {
+          const itemIso = getItemIsoDate(b);
+          if (!isWithinDateRange(itemIso, dateStart, dateEnd)) return false;
+        }
         if (q) {
           const hay = `${b.no_spj} ${b.no_surat_jalan} ${b.customer} ${b.project} ${b.no_invoice} ${b.no_faktur_pajak}`.toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
       });
+
+      if (sortMode === "date_asc") {
+        filtered.sort((a, b) => parseDmyTimestamp(a.tgl_muat) - parseDmyTimestamp(b.tgl_muat) || String(a.no_surat_jalan || "").localeCompare(String(b.no_surat_jalan || ""), undefined, { numeric: true }));
+      } else if (sortMode === "date_desc") {
+        filtered.sort((a, b) => parseDmyTimestamp(b.tgl_muat) - parseDmyTimestamp(a.tgl_muat) || String(b.no_surat_jalan || "").localeCompare(String(a.no_surat_jalan || ""), undefined, { numeric: true }));
+      } else if (sortMode === "sj_asc") {
+        filtered.sort((a, b) => String(a.no_surat_jalan || "").localeCompare(String(b.no_surat_jalan || ""), undefined, { numeric: true, sensitivity: "base" }));
+      } else if (sortMode === "sj_desc") {
+        filtered.sort((a, b) => String(b.no_surat_jalan || "").localeCompare(String(a.no_surat_jalan || ""), undefined, { numeric: true, sensitivity: "base" }));
+      } else if (sortMode === "spj_asc") {
+        filtered.sort((a, b) => String(a.no_spj || "").localeCompare(String(b.no_spj || ""), undefined, { numeric: true, sensitivity: "base" }));
+      }
+
+      return filtered;
+    }
+
+    function getCurrentBillPageSlice(filtered) {
+      const limitVal = document.getElementById("filter-bill-limit")?.value || "100";
+      if (limitVal === "ALL") {
+        return { rows: filtered, totalPages: 1 };
+      }
+      const perPage = Number(limitVal) || 100;
+      const totalPages = Math.max(1, Math.ceil(filtered.length / perPage));
+      if (currentBillPage > totalPages) currentBillPage = totalPages;
+      const start = (currentBillPage - 1) * perPage;
+      return { rows: filtered.slice(start, start + perPage), totalPages };
+    }
+
+    function changeBillPage(delta) {
+      currentBillPage = Math.max(1, currentBillPage + delta);
+      renderBillingItemsTable();
     }
 
     function renderBillingItemsTable() {
-      const rows = getFilteredBillings().slice(0, 200);
+      const filtered = getFilteredBillings();
+      const { rows, totalPages } = getCurrentBillPageSlice(filtered);
+      const totalNominal = filtered.reduce((sum, item) => sum + (Number(item.tarif_jual) || 0), 0);
+
+      document.getElementById("bill-total-nominal-badge").textContent = `Total (${filtered.length} trip): ${formatRupiah(totalNominal)}`;
+      document.getElementById("bills-count-info").textContent = `Menampilkan ${rows.length} dari ${filtered.length} data`;
+      document.getElementById("bills-page-info").textContent = `Hal ${currentBillPage} / ${totalPages}`;
+      document.getElementById("btn-bill-prev").disabled = currentBillPage <= 1;
+      document.getElementById("btn-bill-next").disabled = currentBillPage >= totalPages;
+
       const statusBadge = {
         "BELUM DITAGIH": "bg-amber-100 text-amber-800",
         "DRAFT REKAP": "bg-indigo-100 text-indigo-800",
@@ -2122,7 +2381,8 @@
     }
 
     function toggleSelectAllBills(isChecked) {
-      const rows = getFilteredBillings().slice(0, 200);
+      const filtered = getFilteredBillings();
+      const { rows } = getCurrentBillPageSlice(filtered);
       rows.forEach(b => {
         const key = `${b.no_spj}||${b.no_surat_jalan}`;
         if (isChecked) selectedBillKeys.add(key);
